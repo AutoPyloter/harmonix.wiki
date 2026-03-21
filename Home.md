@@ -8,14 +8,14 @@
 
 Page | What you'll find
 -- | --
-Getting Started | Installation, first example, 5-minute quickstart
-Variable Types | Continuous, Discrete, Integer, Categorical — API and examples
-Engineering Spaces | ACIRebar, SteelSection, ConcreteGrade, SoilSPT, SeismicZoneTBDY
-Optimizer Parameters | Every parameter explained with guidance on how to choose values
-Advanced Features | Bandwidth narrowing, resume/checkpoint, evaluation cache, CSV logging
-Custom Variables | Subclass, factory function, plugin registry
-Algorithm Background | How Harmony Search works, enhancements, references
-Contributing | How to contribute, run tests, write new spaces
+[[Getting Started]] | Installation, first example, 5-minute quickstart
+[[Variable Types]] | Continuous, Discrete, Integer, Categorical — API and examples
+[[Engineering Spaces]] | ACIRebar, SteelSection, ConcreteGrade, SoilSPT, SeismicZoneTBDY
+[[Optimizer Parameters]] | Every parameter explained with guidance on how to choose values
+[[Advanced Features]] | Bandwidth narrowing, resume/checkpoint, evaluation cache, CSV logging
+[[Custom Variables]] | Subclass, factory function, plugin registry
+[[Algorithm Background]] | How Harmony Search works, enhancements, references
+[[Contributing]] | How to contribute, run tests, write new spaces
 
 
 <hr>
@@ -53,14 +53,14 @@ harmonix is a Python library for solving single- and multi-objective optimisatio
 
 | Page | What you'll find |
 |------|-----------------|
-| [[Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started) | Installation, first example, 5-minute quickstart |
-| [[Variable Types](https://claude.ai/chat/Variable-Types)](Variable-Types) | Continuous, Discrete, Integer, Categorical — API and examples |
-| [[Engineering Spaces](https://claude.ai/chat/Engineering-Spaces)](Engineering-Spaces) | ACIRebar, SteelSection, ConcreteGrade, SoilSPT, SeismicZoneTBDY |
-| [[Optimizer Parameters](https://claude.ai/chat/Optimizer-Parameters)](Optimizer-Parameters) | Every parameter explained with guidance on how to choose values |
-| [[Advanced Features](https://claude.ai/chat/Advanced-Features)](Advanced-Features) | Bandwidth narrowing, resume/checkpoint, evaluation cache, CSV logging |
-| [[Custom Variables](https://claude.ai/chat/Custom-Variables)](Custom-Variables) | Subclass, factory function, plugin registry |
-| [[Algorithm Background](https://claude.ai/chat/Algorithm-Background)](Algorithm-Background) | How Harmony Search works, enhancements, references |
-| [[Contributing](https://claude.ai/chat/Contributing)](Contributing) | How to contribute, run tests, write new spaces |
+| [[Getting Started]] | Installation, first example, 5-minute quickstart |
+| [[Variable Types]] | Continuous, Discrete, Integer, Categorical — API and examples |
+| [[Engineering Spaces]] | ACIRebar, SteelSection, ConcreteGrade, SoilSPT, SeismicZoneTBDY |
+| [[Optimizer Parameters]] | Every parameter explained with guidance on how to choose values |
+| [[Advanced Features]] | Bandwidth narrowing, resume/checkpoint, evaluation cache, CSV logging |
+| [[Custom Variables]] | Subclass, factory function, plugin registry |
+| [[Algorithm Background]] | How Harmony Search works, enhancements, references |
+| [[Contributing]] | How to contribute, run tests, write new spaces |
 
 ---
 
