@@ -120,7 +120,7 @@ space.add("section", SteelSection(series=["IPE"]))
 space.add("grade", ConcreteGrade(min_grade="C25/30", max_grade="C50/60"))
 ```
 
-See [[Engineering Spaces](https://claude.ai/chat/Engineering-Spaces)](Engineering-Spaces) for full documentation.
+See [[Engineering Spaces]] for full documentation.
 
 ---
 
@@ -141,7 +141,7 @@ If the process is interrupted, re-run the same line and it continues from where 
 
 ## Next steps
 
-- [[Variable Types](https://claude.ai/chat/Variable-Types)](Variable-Types) — all built-in variable types
-- [[Engineering Spaces](https://claude.ai/chat/Engineering-Spaces)](Engineering-Spaces) — ACIRebar, SteelSection, ConcreteGrade, SoilSPT, SeismicZoneTBDY
-- [[Optimizer Parameters](https://claude.ai/chat/Optimizer-Parameters)](Optimizer-Parameters) — every parameter explained
-- [[Advanced Features](https://claude.ai/chat/Advanced-Features)](Advanced-Features) — bandwidth narrowing, cache, CSV logging
+- [[Variable Types]] — all built-in variable types
+- [[Engineering Spaces]] — ACIRebar, SteelSection, ConcreteGrade, SoilSPT, SeismicZoneTBDY
+- [[Optimizer Parameters]] — every parameter explained
+- [[Advanced Features]] — bandwidth narrowing, cache, CSV logging
