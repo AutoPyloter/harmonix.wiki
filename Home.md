@@ -88,7 +88,7 @@ print(result.best_fitness)
 ## Installation
 
 ```bash
-pip install harmonix
+pip install harmonix-opt
 ```
 
 Requires Python 3.8+. No mandatory dependencies beyond the standard library.
