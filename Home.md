@@ -37,7 +37,7 @@ print(result.best_fitness)
 </code></pre>
 <hr>
 <h2>Installation</h2>
-<pre><code class="language-bash">pip install harmonix
+<pre><code class="language-bash">pip install harmonix-opt
 </code></pre>
 <p>Requires Python 3.8+. No mandatory dependencies beyond the standard library.</p></body></html><!--EndFragment-->
 </body>
