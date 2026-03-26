@@ -1,6 +1,6 @@
 <h1>Variable Types</h1>
 
-<p>Every design variable in harmonix implements the same three-method contract. This page covers the four built-in primitive types — <code>Continuous</code>, <code>Discrete</code>, <code>Integer</code>, and <code>Categorical</code> — explains how callable bounds work, and describes what <code>sample</code>, <code>filter</code>, and <code>neighbor</code> actually do inside the optimiser loop.</p>
+<p>Every design variable in HSDS implements the same three-method contract. This page covers the four built-in primitive types — <code>Continuous</code>, <code>Discrete</code>, <code>Integer</code>, and <code>Categorical</code> — explains how callable bounds work, and describes what <code>sample</code>, <code>filter</code>, and <code>neighbor</code> actually do inside the optimizer loop.</p>
 
 <p>Domain-specific types (<code>ACIRebar</code>, <code>SteelSection</code>, <code>ConcreteGrade</code>, etc.) follow the same contract and are covered in [[Engineering Spaces]].</p>
 
@@ -12,10 +12,10 @@
 
 <table>
 <thead>
-<tr><th>Method</th><th>Signature</th><th>When the optimiser calls it</th></tr>
+<tr><th>Method</th><th>Signature</th><th>When the optimizer calls it</th></tr>
 </thead>
 <tbody>
-<tr><td><code>sample(ctx)</code></td><td><code>→ value</code></td><td>During initialisation and when HMCR misses — draws a fresh random value from the full domain.</td></tr>
+<tr><td><code>sample(ctx)</code></td><td><code>→ value</code></td><td>During initialization and when HMCR misses — draws a fresh random value from the full domain.</td></tr>
 <tr><td><code>filter(candidates, ctx)</code></td><td><code>→ List[value]</code></td><td>During HMCR memory consideration — receives all values for this variable currently in the harmony memory and returns only those that are feasible given the current context.</td></tr>
 <tr><td><code>neighbor(value, ctx)</code></td><td><code>→ value</code></td><td>During pitch adjustment (PAR step) — returns a value adjacent to <code>value</code> within the current domain. Must always return a feasible value.</td></tr>
 </tbody>
@@ -23,7 +23,7 @@
 
 <p>The <code>ctx</code> argument is a plain <code>dict</code> mapping the names of all variables defined <em>before</em> this one to their already-assigned values in the current harmony. Variables that have no dependencies simply ignore it. Variables with dependent bounds use it to resolve their bounds at call time.</p>
 
-<p>One additional key, <code>ctx["__bw__"]</code>, is injected automatically by the optimiser and carries the current pitch-adjustment bandwidth (a float between <code>bw_min</code> and <code>bw_max</code>). <code>Continuous</code> reads this to scale its Gaussian perturbation step; all other built-in types ignore it.</p>
+<p>One additional key, <code>ctx["__bw__"]</code>, is injected automatically by the optimizer and carries the current pitch-adjustment bandwidth (a float between <code>bw_min</code> and <code>bw_max</code>). <code>Continuous</code> reads this to scale its Gaussian perturbation step; all other built-in types ignore it.</p>
 
 <hr>
 
@@ -36,9 +36,9 @@
 <pre><code class="language-python">Continuous(lo, hi)
 </code></pre>
 
-<p>Both <code>lo</code> and <code>hi</code> accept either a fixed <code>float</code> or a callable <code>lambda ctx: ...`</code>. Static bounds are validated at construction time; callable bounds are resolved each time the variable is called.</p>
+<p>Both <code>lo</code> and <code>hi</code> accept either a fixed <code>float</code> or a callable <code>lambda ctx: ...</code>. Static bounds are validated at construction time; callable bounds are resolved each time the variable is called.</p>
 
-<h3>Behaviour</h3>
+<h3>Behavior</h3>
 
 <ul>
 <li><strong>sample</strong> — returns <code>random.uniform(lo, hi)</code>.</li>
@@ -48,7 +48,7 @@
 
 <h3>Examples</h3>
 
-<pre><code class="language-python">from harmonix import DesignSpace, Continuous
+<pre><code class="language-python">from hsds import DesignSpace, Continuous
 
 space = DesignSpace()
 
@@ -80,7 +80,7 @@ space.add("tw", Continuous(lo=lambda ctx: ctx["d"] / 50,
 <pre><code class="language-python">Discrete(lo, step, hi)
 </code></pre>
 
-<h3>Behaviour</h3>
+<h3>Behavior</h3>
 
 <ul>
 <li><strong>sample</strong> — draws uniformly from the grid.</li>
@@ -90,7 +90,7 @@ space.add("tw", Continuous(lo=lambda ctx: ctx["d"] / 50,
 
 <h3>Examples</h3>
 
-<pre><code class="language-python">from harmonix import Discrete
+<pre><code class="language-python">from hsds import Discrete
 
 # Thickness in 5 mm increments from 10 mm to 50 mm
 space.add("t", Discrete(10.0, 5.0, 50.0))
@@ -117,7 +117,7 @@ space.add("s", Discrete(lo=lambda ctx: ctx["d"] * 0.1,
 
 <p>Both bounds accept fixed values or callables.</p>
 
-<h3>Behaviour</h3>
+<h3>Behavior</h3>
 
 <ul>
 <li><strong>sample</strong> — returns <code>int(random.randint(lo, hi))</code>.</li>
@@ -127,10 +127,10 @@ space.add("s", Discrete(lo=lambda ctx: ctx["d"] * 0.1,
 
 <h3>Examples</h3>
 
-<pre><code class="language-python">from harmonix import Integer
+<pre><code class="language-python">from hsds import Integer
 
-# Number of storeys
-space.add("n_storeys", Integer(1, 20))
+# Number of stories
+space.add("n_stories", Integer(1, 20))
 
 # Number of bolts — at least 4, at most dependent on available length
 space.add("n_bolts", Integer(lo=4,
@@ -138,7 +138,7 @@ space.add("n_bolts", Integer(lo=4,
 </code></pre>
 
 <h3>When to use</h3>
-<p>Countable quantities — number of bars, storeys, load cases, grid points, iterations. Prefer <code>Integer</code> over <code>Discrete(lo, 1, hi)</code> for clarity.</p>
+<p>Countable quantities — number of bars, stories, load cases, grid points, iterations. Prefer <code>Integer</code> over <code>Discrete(lo, 1, hi)</code> for clarity.</p>
 
 <hr>
 
@@ -153,7 +153,7 @@ space.add("n_bolts", Integer(lo=4,
 
 <p><code>choices</code> is any sequence — list of strings, numbers, or any hashable objects. The set is fixed at construction time and does not support callable filtering.</p>
 
-<h3>Behaviour</h3>
+<h3>Behavior</h3>
 
 <ul>
 <li><strong>sample</strong> — returns <code>random.choice(choices)</code>.</li>
@@ -163,7 +163,7 @@ space.add("n_bolts", Integer(lo=4,
 
 <h3>Examples</h3>
 
-<pre><code class="language-python">from harmonix import Categorical
+<pre><code class="language-python">from hsds import Categorical
 
 # Steel grade selection
 space.add("grade", Categorical(["S235", "S275", "S355", "S420"]))
