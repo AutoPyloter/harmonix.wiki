@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-pip install harmonix-opt
+pip install pyhsds
 ```
 
 Requires Python 3.8+. No mandatory dependencies beyond the standard library.
@@ -11,20 +11,20 @@ Requires Python 3.8+. No mandatory dependencies beyond the standard library.
 For development (running tests, linting):
 
 ```bash
-git clone https://github.com/AutoPyloter/harmonix.git
-cd harmonix
+git clone [https://github.com/AutoPyloter/hsds.git](https://github.com/AutoPyloter/hsds.git)
+cd hsds
 pip install -r requirements-dev.txt
 pip install -e .
 ```
 
 ---
 
-## Your first optimisation in 5 minutes
+## Your first optimization in 5 minutes
 
 ### Step 1 — Define the design space
 
 ```python
-from harmonix import DesignSpace, Continuous, Integer
+from hsds import DesignSpace, Continuous, Integer
 
 space = DesignSpace()
 space.add("x", Continuous(-5.0, 5.0))
@@ -36,7 +36,7 @@ space.add("n", Integer(1, 10))
 
 The objective receives a `harmony` dict and must return `(fitness, penalty)`.
 
-- **fitness** — the value to minimise (or maximise)
+- **fitness** — the value to minimize (or maximize)
 - **penalty** — constraint violation amount; ≤ 0 means feasible
 
 ```python
@@ -47,10 +47,10 @@ def objective(harmony):
     return fitness, penalty
 ```
 
-### Step 3 — Run the optimiser
+### Step 3 — Run the optimizer
 
 ```python
-from harmonix import Minimization
+from hsds import Minimization
 
 result = Minimization(space, objective).optimize(
     memory_size = 20,
@@ -84,7 +84,7 @@ result.history           # list of (fitness, penalty) per iteration
 
 ## Dependent variable bounds
 
-Variable bounds can depend on previously assigned variables in the same harmony. This is harmonix's most powerful feature.
+Variable bounds can depend on previously assigned variables in the same harmony. This is HSDS's most powerful feature.
 
 ```python
 space = DesignSpace()
@@ -108,12 +108,12 @@ Variables are sampled in definition order. Each variable's bounds are resolved u
 For structural engineering problems, use the built-in domain spaces:
 
 ```python
-from harmonix import ACIRebar, SteelSection, ConcreteGrade
+from hsds import ACIRebar, SteelSection, ConcreteGrade
 
 # ACI 318 reinforcement (checks ductility, spacing, min/max steel ratio)
 space.add("rebar", ACIRebar(d_expr=0.55, cc_expr=60.0, fc=30.0, fy=420.0))
 
-# Standard steel I-section from built-in catalogue
+# Standard steel I-section from built-in catalog
 space.add("section", SteelSection(series=["IPE"]))
 
 # EN 206 concrete grade
