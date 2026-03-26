@@ -1,6 +1,6 @@
-<h1>harmonix Wiki</h1>
-<p>Welcome to the harmonix documentation.</p>
-<p>harmonix is a Python library for solving single- and multi-objective optimisation problems using the <a href="https://en.wikipedia.org/wiki/Harmony_search">Harmony Search</a> metaheuristic. Its key strength is <strong>domain-aware search spaces</strong>: variables know their own feasibility rules, catalogue lookups, and dependency constraints — the optimiser just calls <code>sample</code>, <code>filter</code>, and <code>neighbor</code>.</p>
+<h1>HSDS Wiki</h1>
+<p>Welcome to the HSDS documentation.</p>
+<p>HSDS is a Python library for solving single- and multi-objective optimization problems using the <a href="https://en.wikipedia.org/wiki/Harmony_search">Harmony Search</a> metaheuristic. Its key strength is <strong>domain-aware search spaces</strong>: variables know their own feasibility rules, catalog lookups, and dependency constraints — the optimizer just calls <code>sample</code>, <code>filter</code>, and <code>neighbor</code>.</p>
 
 <hr>
 
@@ -27,9 +27,9 @@
 
 <h2>Why dependent spaces?</h2>
 
-<p>harmonix can be used as a drop-in Harmony Search optimiser with plain variables and penalty terms — no dependent spaces required. But when your problem has <strong>geometric constraints between variables</strong> (dimensional ratios, assembly laws, catalogue membership), encoding those constraints directly into the search space rather than the objective function can make a measurable difference.</p>
+<p>HSDS can be used as a drop-in Harmony Search optimizer with plain variables and penalty terms — no dependent spaces required. But when your problem has <strong>geometric constraints between variables</strong> (dimensional ratios, assembly laws, catalog membership), encoding those constraints directly into the search space rather than the objective function can make a measurable difference.</p>
 
-<p>Instead of sampling blindly from the full hypercube and penalising infeasible results after the fact, a dependent variable simply never produces an infeasible value. Every evaluation cycle is spent on a potentially useful design.</p>
+<p>Instead of sampling blindly from the full hypercube and penalizing infeasible results after the fact, a dependent variable simply never produces an infeasible value. Every evaluation cycle is spent on a potentially useful design.</p>
 
 <p>Across six classical engineering benchmarks, this approach reduced mean cost by 1–32% and eliminated solution variance entirely on problems where constraints could be fully embedded analytically. See [[Dependent Spaces]] for the full benchmark data, a frank discussion of the limitations, and a practical decision guide for when to use this feature — and when not to.</p>
 
@@ -37,7 +37,7 @@
 
 <h2>Quick example</h2>
 
-<pre><code class="language-python">from harmonix import DesignSpace, Continuous, Integer, Minimization
+<pre><code class="language-python">from hsds import DesignSpace, Continuous, Integer, Minimization
 
 space = DesignSpace()
 space.add("x", Continuous(-5.0, 5.0))
@@ -57,7 +57,7 @@ print(result.best_fitness)
 
 <h2>Installation</h2>
 
-<pre><code class="language-bash">pip install harmonix-opt
+<pre><code class="language-bash">pip install pyhsds
 </code></pre>
 
 <p>Requires Python 3.8+. No mandatory dependencies beyond the standard library.</p>
