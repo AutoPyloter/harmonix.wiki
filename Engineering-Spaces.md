@@ -1,110 +1,17 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Engineering Spaces</h1>
-<p>harmonix ships six domain-specific variable types for structural, geotechnical, and seismic engineering. Each encodes a discrete catalogue of physically meaningful choices and enforces domain-specific feasibility rules internally — the optimiser never sees invalid designs.</p>
-<hr>
-<h2>Table of contents</h2>
-<ul>
-<li><a href="https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#acirebar">ACIRebar</a> — ACI 318 single-row reinforcement</li>
-<li><a href="https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#acidoublerebar">ACIDoubleRebar</a> — ACI 318 double-row reinforcement</li>
-<li><a href="https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#steelsection">SteelSection</a> — Standard I-sections (IPE, HEA, HEB, W)</li>
-<li><a href="https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#concretegrade">ConcreteGrade</a> — EN 206 concrete strength classes</li>
-<li><a href="https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#soilspt">SoilSPT</a> — TBDY 2018 soil profiles by SPT-N</li>
-<li><a href="https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#seismiczonetbdy">SeismicZoneTBDY</a> — TBDY 2018 seismic hazard zones</li>
-</ul>
-<hr>
-<h2>ACIRebar</h2>
-<p>Single-row reinforcement satisfying ACI 318-19 ductility and spacing requirements.</p>
-<h3>What it checks</h3>
-<p>For every (diameter, bar count) combination the following must hold:</p>
+# Engineering Spaces
 
-Check | Formula
--- | --
-Minimum steel ratio | ρ ≥ max(0.25√f'c / fy, 1.4 / fy)
-Maximum steel ratio | ρ ≤ 0.85 β₁ (f'c / fy) × 0.003 / 0.007
-Tension-controlled | c < c_max = d_net × εcu / (εcu + 0.004)
-Clear bar spacing | s_clear ≥ max(d_b, 25 mm)
-
-
-<h3>Usage</h3>
-<pre><code class="language-python">from harmonix import SeismicZoneTBDY
-
-# All 25 zones
-space.add("zone", SeismicZoneTBDY())
-
-# Filter by hazard level
-space.add("zone", SeismicZoneTBDY(hazard_levels=["DD-2"]))
-
-# Filter by site class
-space.add("zone", SeismicZoneTBDY(site_classes=["ZC", "ZD"]))
-
-# Combined filter
-space.add("zone", SeismicZoneTBDY(
-    hazard_levels=["DD-2", "DD-3"],
-    site_classes=["ZC", "ZD", "ZE"],
-))
-</code></pre>
-<h3>Decoding</h3>
-<pre><code class="language-python">idx = result.best_harmony["zone"]
-zone = zone_var.decode(idx)
-
-print(zone.name)          # "DD-2 / ZD"
-print(zone.hazard_level)  # "DD-2"
-print(zone.site_class)    # "ZD"
-print(zone.Ss)            # Short-period spectral acceleration [g]
-print(zone.S1)            # 1-second spectral acceleration [g]
-print(zone.SDS)           # Design short-period acceleration [g]
-print(zone.SD1)           # Design 1-second acceleration [g]
-print(zone.PGA)           # Peak ground acceleration [g]
-</code></pre>
-<h3>Neighbor behaviour</h3>
-<p><code>neighbor()</code> moves to an adjacent zone ordered by SDS value, providing smooth transitions in the seismic hazard space rather than random jumps.</p>
-<hr>
-<h2>Combining engineering spaces</h2>
-<p>All engineering variables are context-aware. A common pattern is to chain ConcreteGrade → depth → ACIRebar so that rebar feasibility is checked against the actual concrete strength:</p>
-<pre><code class="language-python">from harmonix import DesignSpace, Continuous, Discrete, ACIRebar, ConcreteGrade
-
-space = DesignSpace()
-
-grade_var = ConcreteGrade(min_grade="C20/25", max_grade="C50/60")
-space.add("grade_idx", grade_var)
-
-space.add("b", Discrete(200.0, 50.0, 600.0))   # beam width [mm]
-space.add("d", Discrete(300.0, 50.0, 900.0))   # effective depth [mm]
-
-rebar_var = ACIRebar(
-    d_expr  = lambda ctx: ctx["d"] / 1000.0,   # mm → m
-    cc_expr = 60.0,
-    fc      = lambda ctx: grade_var.decode(ctx["grade_idx"]).fck_MPa,
-    fy      = 420.0,
-)
-space.add("rebar", rebar_var)
-
-def objective(h):
-    grade = grade_var.decode(h["grade_idx"])
-    code  = h["rebar"]
-    if code is None:
-        return 1e9, 1e6
-    dia_mm, count = rebar_var.decode(code)
-    # ... compute moment capacity and cost
-    return cost, penalty
-</code></pre>
-<p>See <code>examples/07_rc_section_full.py</code> for a complete worked example.</p></body></html><!--EndFragment-->
-</body>
-</html># Engineering Spaces
-
-harmonix ships six domain-specific variable types for structural, geotechnical, and seismic engineering. Each encodes a discrete catalogue of physically meaningful choices and enforces domain-specific feasibility rules internally — the optimiser never sees invalid designs.
+HSDS ships six domain-specific variable types for structural, geotechnical, and seismic engineering. Each encodes a discrete catalog of physically meaningful choices and enforces domain-specific feasibility rules internally — the optimizer never sees invalid designs.
 
 ---
 
 ## Table of contents
 
-- [[ACIRebar](https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#acirebar)](#acirebar) — ACI 318 single-row reinforcement
-- [[ACIDoubleRebar](https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#acidoublerebar)](#acidoublerebar) — ACI 318 double-row reinforcement
-- [[SteelSection](https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#steelsection)](#steelsection) — Standard I-sections (IPE, HEA, HEB, W)
-- [[ConcreteGrade](https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#concretegrade)](#concretegrade) — EN 206 concrete strength classes
-- [[SoilSPT](https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#soilspt)](#soilspt) — TBDY 2018 soil profiles by SPT-N
-- [[SeismicZoneTBDY](https://claude.ai/chat/b3201d9d-7b20-443b-a1cc-0de9ca5d777e#seismiczonetbdy)](#seismiczonetbdy) — TBDY 2018 seismic hazard zones
+- [ACIRebar](#acirebar) — ACI 318 single-row reinforcement
+- [ACIDoubleRebar](#acidoublerebar) — ACI 318 double-row reinforcement
+- [SteelSection](#steelsection) — Standard I-sections (IPE, HEA, HEB, W)
+- [ConcreteGrade](#concretegrade) — EN 206 concrete strength classes
+- [SoilSPT](#soilspt) — TBDY 2018 soil profiles by SPT-N
+- [SeismicZoneTBDY](#seismiczonetbdy) — TBDY 2018 seismic hazard zones
 
 ---
 
@@ -144,7 +51,7 @@ Bar counts range from 4 to 41.
 ### Usage
 
 ```python
-from harmonix import DesignSpace, Continuous, ACIRebar
+from hsds import DesignSpace, Continuous, ACIRebar
 
 space = DesignSpace()
 space.add("d",     Continuous(0.30, 1.20))   # effective depth [m]
@@ -186,7 +93,7 @@ Double-row reinforcement. Encodes two independent (diameter, count) pairs. The s
 ### Usage
 
 ```python
-from harmonix import ACIDoubleRebar
+from hsds import ACIDoubleRebar
 
 space.add("rebar", ACIDoubleRebar(
     d1_expr = 0.55,    # effective depth to top row [m]
@@ -208,9 +115,9 @@ dia_mm, count1, count2 = rebar_var.decode(code)
 
 ## SteelSection
 
-Standard I-sections from the built-in catalogue. Supports IPE, HEA, HEB, and W-sections.
+Standard I-sections from the built-in catalog. Supports IPE, HEA, HEB, and W-sections.
 
-### Built-in catalogue
+### Built-in catalog
 
 | Series | Profiles | Range |
 |--------|----------|-------|
@@ -222,7 +129,7 @@ Standard I-sections from the built-in catalogue. Supports IPE, HEA, HEB, and W-s
 ### Usage
 
 ```python
-from harmonix import SteelSection
+from hsds import SteelSection
 
 # All sections
 space.add("section", SteelSection())
@@ -230,11 +137,11 @@ space.add("section", SteelSection())
 # Filter by series
 space.add("section", SteelSection(series=["IPE", "HEA"]))
 
-# Custom catalogue from JSON file
-space.add("section", SteelSection(catalogue="my_sections.json"))
+# Custom catalog from JSON file
+space.add("section", SteelSection(catalog="my_sections.json"))
 ```
 
-### Custom catalogue format (JSON)
+### Custom catalog format (JSON)
 
 ```json
 [
@@ -318,7 +225,7 @@ Formulas follow EN 1992-1-1 (EC2):
 ### Usage
 
 ```python
-from harmonix import ConcreteGrade
+from hsds import ConcreteGrade
 
 # All grades
 space.add("grade", ConcreteGrade())
@@ -372,7 +279,7 @@ TBDY 2018 soil profiles classified by SPT-N value. Used for site class determina
 ### Usage
 
 ```python
-from harmonix import SoilSPT
+from hsds import SoilSPT
 
 # All profiles
 space.add("soil", SoilSPT())
@@ -416,7 +323,7 @@ TBDY 2018 (Turkish Building Earthquake Code) seismic hazard zones. Combines 5 ha
 ### Usage
 
 ```python
-from harmonix import SeismicZoneTBDY
+from hsds import SeismicZoneTBDY
 
 # All 25 zones
 space.add("zone", SeismicZoneTBDY())
@@ -450,7 +357,7 @@ print(zone.SD1)           # Design 1-second acceleration [g]
 print(zone.PGA)           # Peak ground acceleration [g]
 ```
 
-### Neighbor behaviour
+### Neighbor behavior
 
 `neighbor()` moves to an adjacent zone ordered by SDS value, providing smooth transitions in the seismic hazard space rather than random jumps.
 
@@ -461,7 +368,7 @@ print(zone.PGA)           # Peak ground acceleration [g]
 All engineering variables are context-aware. A common pattern is to chain ConcreteGrade → depth → ACIRebar so that rebar feasibility is checked against the actual concrete strength:
 
 ```python
-from harmonix import DesignSpace, Continuous, Discrete, ACIRebar, ConcreteGrade
+from hsds import DesignSpace, Continuous, Discrete, ACIRebar, ConcreteGrade
 
 space = DesignSpace()
 
